@@ -3,22 +3,21 @@ name: Build desktop app
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: Xuonghh-github   # Xóa dòng này nếu package.json nằm ở thư mục gốc repo
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
@@ -31,21 +30,10 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
       - name: Tải file cài đặt lên mục Artifacts
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
-          name: app-${{ matrix.os }}
+          name: app-windows-latest
           path: |
             dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-            dist/*.deb
+            Xuonghh-github/dist/*.exe
           if-no-files-found: error
-          jobs:
-  build:
-    defaults:
-      run:
-        working-directory: Xuonghh-github   # đổi đúng tên thư mục con nếu khác
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest]
