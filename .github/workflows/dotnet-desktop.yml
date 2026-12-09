@@ -40,3 +40,12 @@ jobs:
             dist/*.AppImage
             dist/*.deb
           if-no-files-found: error
+          jobs:
+  build:
+    defaults:
+      run:
+        working-directory: Xuonghh-github   # đổi đúng tên thư mục con nếu khác
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
